@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WildLens AI 🐾</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div style="text-align: right; margin-bottom: 10px; margin-right:20px;">
+            <a href="/logout" style="background-color:gray; color: #f7fcffff; text-decoration: none; padding: 8px 16px ; border: 1px solid #1daf50ff; border-radius: 4px;">Logout</a>
+        </div>
+
+        <h1>WildLens AI 🐾</h1>
+        <p class="subtitle" ><b>
+            Identify Animals Smartly using YOLO + VGG16</b></p>
+
+      
+
+        <!-- New simple form -->
+        <form action="/detect" method="POST" enctype="multipart/form-data" id="uploadForm">
+    <input type="file" name="image" id="fileInput" class="upload-box" required>
+    <label for="fileInput" id="fileLabel">Choose an image...</label> 
+    <button type="submit" class="btn">Detect</button>
+</form>
+<div id="previewContainer"></div>
+
+
+        {% if message %}
+        <div class="message">{{ message }}</div>
+        {% endif %}
+
+        {% if user_image %}
+        <div class="result-section">
+            <h2>Result</h2>
+
+            <div class="image-container">
+                <img src="{{ user_image }}" id="previewImage">
+            </div>
+
+            <div class="output-box">
+                <h3>Predictions:</h3>
+                <ul>
+                {% for pred in predictions %}
+                    <li><strong>{{ pred.name }}</strong> — Confidence: {{ pred.confidence }}</li>
+                {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+<div id="previewContainer"></div>
+<script>
+    const fileInput = document.getElementById("fileInput");
+    const previewContainer = document.getElementById("previewContainer");
+
+    fileInput.addEventListener("change", function() {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewContainer.innerHTML = `
+                    <img src="${e.target.result}" width="300" 
+                         style="border-radius:10px; margin-top:10px;">
+                `;
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+
+</body>
+</html>

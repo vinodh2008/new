@@ -1,0 +1,7 @@
+flask
+ultralytics
+tensorflow
+keras
+opencv-python
+numpy
+pillow

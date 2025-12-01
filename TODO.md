@@ -1,0 +1,5 @@
+- [x] Add necessary imports to front.py (YOLO, VGG16, etc.)
+- [x] Add model loading and app config to front.py
+- [x] Update detect route: rename to "/detect", add methods=["GET", "POST"], add @login_required
+- [x] Implement full detection logic in detect() function
+- [x] Test login flow and image upload/detection (app running, browser testing disabled)

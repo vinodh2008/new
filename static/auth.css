@@ -1,0 +1,63 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: url('/static/pp.avif') center/cover no-repeat fixed;
+    font-family: 'Poppins', sans-serif;
+}
+
+.auth-container {
+    width: 350px;
+    margin: 100px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.3);
+}
+
+h2 {
+    color: white;
+    letter-spacing: 1px;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.btn {
+    width: 95%;
+    padding: 10px;
+    margin-top: 10px;
+    background: #4daa2a;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.btn:hover {
+    background: #3c8f1f;
+}
+
+.msg {
+    color: #ffdddd;
+    font-weight: bold;
+}
+
+.back-home {
+    display: block;
+    margin-top: 20px;
+    color: white;
+    text-decoration: underline;
+    font-size: 14px;
+}
+.back-home:hover {
+    color: #ddd;
+}
